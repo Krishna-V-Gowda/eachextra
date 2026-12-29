@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "eachextra"
+version = "0.1.0"
+description = "Check that every combination of extras in a pylock.toml really works, without trying them all"
+readme = "README.md"
+authors = [{ name = "Krishna V. Gowda" }]
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["packaging>=26.1,<27"]
+keywords = ["pylock", "lockfile", "extras", "dependency-groups", "packaging"]
+classifiers = ["Development Status :: 3 - Alpha", "Environment :: Console", "Topic :: Software Development :: Quality Assurance"]
+
+[project.scripts]
+eachextra = "eachextra:main"
+
+[dependency-groups]
+test = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+addopts = "-p no:cacheprovider"
