@@ -9,11 +9,14 @@ description = "Check that every combination of extras in a pylock.toml really wo
 readme = "README.md"
 authors = [{ name = "Krishna V. Gowda" }]
 license = "Apache-2.0"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.11"
 dependencies = ["packaging>=26.1,<27"]
 keywords = ["pylock", "lockfile", "extras", "dependency-groups", "packaging"]
 classifiers = ["Development Status :: 3 - Alpha", "Environment :: Console", "Topic :: Software Development :: Quality Assurance"]
+
+[project.urls]
+Source = "https://github.com/Krishna-V-Gowda/eachextra"
 
 [project.scripts]
 eachextra = "eachextra:main"

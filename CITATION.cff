@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it.
+type: software
+title: eachextra
+version: 0.1.0
+date-released: 2026-12-29
+license: Apache-2.0
+repository-code: https://github.com/Krishna-V-Gowda/eachextra
+authors:
+  - given-names: Krishna V.
+    family-names: Gowda

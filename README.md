@@ -15,7 +15,7 @@ pip and uv will usually install such a lock without complaint, because a lock do
 ## Use
 
 ```console
-pip install .             # from a copy of this repository; not on PyPI yet
+pip install git+https://github.com/Krishna-V-Gowda/eachextra
 eachextra                 # reads pylock.toml and pyproject.toml here
 eachextra path/pylock.toml --project path/pyproject.toml --json
 ```
@@ -40,14 +40,15 @@ steps:
   - uses: actions/checkout@v4
   - uses: actions/setup-python@v5
     with: { python-version: "3.13" }
-  - run: pip install eachextra && eachextra   # once it is on PyPI
+  - run: pip install git+https://github.com/Krishna-V-Gowda/eachextra
+  - run: eachextra
 ```
 
 A result holds for the Python version and platform that ran it, so run it on each one you support.
 
 ## Why a few checks are enough
 
-If every marker is an "or" of features and no package is listed twice, two working combinations stay working when joined. So no features and each feature alone decide all of them. This has a machine-checked proof. `eachextra` tests the condition first. If a package is listed twice it also checks pairs. If a marker says `not in` or needs two features at once, a clean result is reported as *not settled*, never as OK.
+If every marker is an "or" of features and no package is listed twice, two working combinations stay working when joined. So no features and each feature alone decide all of them. That rule has a machine-checked proof, not published yet. The proof is about the rule; this program is tested, not proved. `eachextra` tests the condition first. If a package is listed twice it also checks pairs. If a marker says `not in` or needs two features at once, a clean result is reported as *not settled*, never as OK.
 
 ## Limits
 
@@ -55,3 +56,7 @@ If every marker is an "or" of features and no package is listed twice, two worki
 - Source distributions, direct links and version control entries are reported as not settled.
 - For PyPI files it trusts PyPI's index to match a file's hash with its metadata.
 - Conflicting features that a project locks together are not understood yet; a clean result there is *not settled*.
+
+## Credit
+
+Created by Krishna V. Gowda. Apache-2.0. If you use it in research, please cite it (see `CITATION.cff`); if you redistribute it, keep the `NOTICE` file.
