@@ -1,5 +1,7 @@
 # eachextra
 
+[![test](https://github.com/Krishna-V-Gowda/eachextra/actions/workflows/test.yml/badge.svg)](https://github.com/Krishna-V-Gowda/eachextra/actions/workflows/test.yml)
+
 Your project has 10 extras. That is 1,024 ways to install it. Does your `pylock.toml` work for all of them?
 
 ```console
