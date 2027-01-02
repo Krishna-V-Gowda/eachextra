@@ -17,7 +17,7 @@ pip and uv will usually install such a lock without complaint, because a lock do
 ## Use
 
 ```console
-pip install eachextra
+pip install git+https://github.com/Krishna-V-Gowda/eachextra
 eachextra                 # reads pylock.toml and pyproject.toml here
 eachextra path/pylock.toml --project path/pyproject.toml --json
 ```
@@ -54,7 +54,7 @@ steps:
   - uses: actions/checkout@v4
   - uses: actions/setup-python@v5
     with: { python-version: "3.13" }
-  - run: pip install eachextra
+  - run: pip install git+https://github.com/Krishna-V-Gowda/eachextra
   - run: eachextra
 ```
 
