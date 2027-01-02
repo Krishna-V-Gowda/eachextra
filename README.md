@@ -24,6 +24,18 @@ eachextra path/pylock.toml --project path/pyproject.toml --json
 
 Nothing is installed and no package code is run. For files on PyPI only the small metadata file is fetched.
 
+### Try it
+
+`examples/tqdm` holds a real lock and a copy in which one marker forgot that `tqdm[discord]` needs `requests`. With every extra on, `telegram` brings `requests` in and hides the mistake. Both need Python 3.13.
+
+```console
+$ eachextra examples/tqdm/pylock.broken.toml --project examples/tqdm/pyproject.toml
+FAIL  extra discord
+        tqdm[discord] needs requests, but the lock leaves it out
+
+BROKEN: at least one combination does not work (5 features, 32 combinations, 6 checks)
+```
+
 | Exit status | Meaning |
 |---|---|
 | 0 | every combination works |

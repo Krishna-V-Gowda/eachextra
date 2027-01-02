@@ -1,0 +1,10 @@
+[project]
+name="tqdm-example"
+version="0.1"
+requires-python="==3.13.*"
+dependencies=["tqdm==4.70.2"]
+[project.optional-dependencies]
+"discord"=["tqdm[discord]==4.70.2"]
+"notebook"=["tqdm[notebook]==4.70.2"]
+"slack"=["tqdm[slack]==4.70.2"]
+"telegram"=["tqdm[telegram]==4.70.2"]
